@@ -12,8 +12,10 @@ cp .github/workflows/conscience.yml your-repo/.github/workflows/
 
 ## What the workflow does
 
-- **On PRs**: runs `conscience examine` against the PR's target repo and posts results as GitHub annotations
+- **On PRs**: runs `conscience examine` against the repository and posts signals as GitHub annotations, then runs `conscience examine --pr ... --comment` to post the PR-scoped analysis as a comment. The comment is edited in place on later pushes. A runner has no AI session logs, so the comment covers the GitHub side and tells the reader the local command that adds AI data to the same comment.
 - **Weekly**: runs a full analysis and creates a summary
+
+The workflow needs `pull-requests: write` permission for the comment step; the shipped file sets it.
 
 ## Setup
 

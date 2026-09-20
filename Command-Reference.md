@@ -31,7 +31,7 @@ Ethical analysis: what was analyzed, what deserves attention, what is worth disc
 
 ```
 conscience examine [--repo <owner/repo> | --no-github] [--project <path>] [--days 30] [--json] [--full]
-conscience examine --pr <url | owner/repo#N> [--project <path>] [--json]
+conscience examine --pr <url | owner/repo#N> [--project <path>] [--json] [--comment | --markdown]
 conscience examine --all [--days 30] [--json]
 conscience examine --all --markdown [--output <file>] [--days 7]
 ```
@@ -43,6 +43,8 @@ conscience examine --all --markdown [--output <file>] [--days 7]
 | `--project` | Project directory (default: current directory) |
 | `--days` | Interval ending now (default 30) |
 | `--pr` | Analyze one pull request over its own lifetime, from opened to merged (or closed, or now) |
+| `--comment` | With `--pr`: post the analysis as a comment on the pull request. Built from the sanitized export, so no paths, commands, or names. A re-run edits conscience's earlier comment instead of adding another. Project-configuration signals are left out |
+| `--markdown` | With `--pr`: print the comment body instead of posting. With `--all`: the Markdown digest |
 | `--all` | Every project with Claude Code data on this machine, with cross-project outliers |
 | `--markdown` | With `--all`: a Markdown digest for retrospectives and weekly summaries |
 | `--output` | With `--markdown`: write to a file instead of stdout |
@@ -68,6 +70,7 @@ conscience report energy     [--project <path> | --all] [--days 30] [--json]
 conscience report tokens     [--since 4h] [--project <path> | --all] [--json]
 conscience report authorship [--repo <owner/repo>] [--project <path>] [--days 30] [--json]
 conscience report attention  [--days 7] [--project <path>] [--json] [--html <file>]
+conscience report history    [--project <path>] [--days 90] [--json]
 ```
 
 | Topic | What it shows |
@@ -78,6 +81,7 @@ conscience report attention  [--days 7] [--project <path>] [--json] [--html <fil
 | `tokens` | Where the token budget went in a recent window. `--since` takes `90m`, `4h`, `2d`, `1w`; a bare number is hours |
 | `authorship` | Per-contributor correlation between commit times and AI sessions. A prompt for investigation, not a finding about who wrote what |
 | `attention` | Active time, context switches, flow, and orchestration across projects. Defaults to every project because switching between them is the subject. See [[Understanding Your Attention Patterns]] |
+| `history` | Change over time from the project's saved snapshots. Groups snapshots by the interval they cover and compares each group's latest two: metric deltas (estimates marked `~`), signals that appeared and resolved, and whether thresholds or the analyzer version changed in between. Pull request snapshots are listed but never compared. Ends with readings for the questions it exists to answer: is the AI:human ratio rising, are review comments per PR falling, is energy per output token growing, are security signals trending down |
 
 ---
 

@@ -36,7 +36,7 @@ See the [[Getting Started]] guide for a complete walkthrough.
 |---|---|
 | `conscience setup` | Show what's configured and how to fix what isn't |
 | `conscience examine` | Ethical analysis of the current project. `--pr` for one pull request, `--all` for every project on this machine. Writes a snapshot. |
-| `conscience report <topic>` | Diagnostic views: `github`, `ai`, `energy`, `tokens`, `authorship`, `attention` |
+| `conscience report <topic>` | Diagnostic views: `github`, `ai`, `energy`, `tokens`, `authorship`, `attention`, `history` |
 | `conscience reflect` | Reflection questions for a team retrospective; `-i --save` to answer and keep them |
 | `conscience retro` | Aggregate saved reflection sessions into a team view |
 | `conscience push` | Send a saved snapshot to a dashboard, after you've looked at it |

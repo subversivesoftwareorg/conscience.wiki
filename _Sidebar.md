@@ -3,7 +3,7 @@
 **The six commands**
 - `setup` — what's configured
 - `examine` — analyze a project, PR, or all projects
-- `report` — github · ai · energy · tokens · authorship · attention
+- `report` — github · ai · energy · tokens · authorship · attention · history
 - `reflect` — retrospective questions
 - `retro` — aggregate saved reflections
 - `push` — send a snapshot to a dashboard

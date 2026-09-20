@@ -57,9 +57,26 @@ conscience examine --pr your-org/your-repo#42 --json
 
 Emits the full snapshot. The `signals`, `scorecard`, and `reflections` keys are at the top level.
 
+## Posting the result on the PR
+
+```bash
+conscience examine --pr your-org/your-repo#42 --comment
+```
+
+Posts the analysis as a comment on the pull request, where reviewers already look. Two things to know:
+
+- **It's built from the sanitized export.** A PR comment is visible to everyone with repository access, so it never carries file paths, shell commands, session ids, or names from signal evidence. Where evidence was a list of those, the comment shows a count. Signals about your `conscience.yaml` are left out too; they aren't about the change under review.
+- **A re-run edits the same comment.** The comment carries a hidden marker, so ten pushes produce one conscience comment, not ten.
+
+To see the body without posting:
+
+```bash
+conscience examine --pr your-org/your-repo#42 --markdown
+```
+
 ## Using in CI
 
-You can run `examine --pr` in a GitHub Actions workflow to check PRs automatically. See [[Setting Up CI-CD]] for the full workflow.
+The GitHub Actions workflow runs `examine --pr ... --comment` on every pull request. A CI runner has no AI session logs, so its comment covers the GitHub side and ends with the exact local command to add AI data; running that on your machine updates the CI comment in place. See [[Setting Up CI-CD]] for the full workflow.
 
 ## Related
 
