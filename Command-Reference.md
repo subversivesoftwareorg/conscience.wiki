@@ -5,6 +5,7 @@ Six commands. `examine` and `reflect` are things you do to one project; `report`
 ## How every command behaves
 
 - **The current directory is the project.** `--project <path>` points elsewhere. Worktrees and sibling clones can be declared as the same project in `conscience.yaml` (see [[Configuration]]).
+- **The GitHub repository follows the project.** `--repo` if given, else `github.repo` in `conscience.yaml`, else the checkout's `origin` remote when it is on GitHub. A detected repository is only fetched when GitHub auth is available; otherwise the coverage line says which repository was found and how to log in, and nothing fails. `--no-github` opts out.
 - **`--all` is explicit.** Nothing scans every project on the machine unless you ask.
 - **One interval per run.** `--days N` (or `--since 4h` for tokens) applies to GitHub and to AI sessions alike. Sessions with no timestamp are counted and reported, never silently included or dropped.
 - **`--json` is the machine format** on every command that has one.
@@ -29,7 +30,7 @@ Checks GitHub auth, `conscience.yaml`, Claude Code logs, the dashboard endpoint,
 Ethical analysis: what was analyzed, what deserves attention, what is worth discussing.
 
 ```
-conscience examine [--repo <owner/repo>] [--project <path>] [--days 30] [--json] [--full]
+conscience examine [--repo <owner/repo> | --no-github] [--project <path>] [--days 30] [--json] [--full]
 conscience examine --pr <url | owner/repo#N> [--project <path>] [--json]
 conscience examine --all [--days 30] [--json]
 conscience examine --all --markdown [--output <file>] [--days 7]
@@ -37,7 +38,8 @@ conscience examine --all --markdown [--output <file>] [--days 7]
 
 | Flag | Meaning |
 |---|---|
-| `--repo` | Include commits and PRs from this GitHub repository |
+| `--repo` | Include commits and PRs from this GitHub repository. Default: `github.repo` in `conscience.yaml`, else the checkout's `origin` remote |
+| `--no-github` | Skip GitHub even if a repository can be detected |
 | `--project` | Project directory (default: current directory) |
 | `--days` | Interval ending now (default 30) |
 | `--pr` | Analyze one pull request over its own lifetime, from opened to merged (or closed, or now) |
@@ -60,11 +62,11 @@ See [[Getting Started]], [[Evaluating a Pull Request]].
 Diagnostic views of one data source. All default to the current project except `attention`; `--all` widens to every project.
 
 ```
-conscience report github     --repo <owner/repo> [--days 30]
+conscience report github     [--repo <owner/repo>] [--project <path>] [--days 30]
 conscience report ai         [--tool claude-code] [--project <path> | --all]
 conscience report energy     [--project <path> | --all] [--days 30] [--json]
 conscience report tokens     [--since 4h] [--project <path> | --all] [--json]
-conscience report authorship --repo <owner/repo> [--project <path>] [--days 30] [--json]
+conscience report authorship [--repo <owner/repo>] [--project <path>] [--days 30] [--json]
 conscience report attention  [--days 7] [--project <path>] [--json] [--html <file>]
 ```
 
@@ -84,7 +86,7 @@ conscience report attention  [--days 7] [--project <path>] [--json] [--html <fil
 Reflection questions for a team retrospective, grounded in the [[seven principles|The Seven Principles]] and enriched with whatever data is available.
 
 ```
-conscience reflect [--repo <owner/repo>] [--project <path>] [--days 30] [-i] [--save [<path>]] [--json]
+conscience reflect [--repo <owner/repo> | --no-github] [--project <path>] [--days 30] [-i] [--save [<path>]] [--json]
 ```
 
 | Flag | Meaning |

@@ -5,8 +5,11 @@ Conscience can drive an ethical retrospective where team members answer data-enr
 ## Quick version
 
 ```bash
-conscience reflect --repo your-org/your-repo --project ~/code/your-repo --interactive
+cd ~/code/your-repo
+conscience reflect --interactive
 ```
+
+The repository comes from the checkout's `origin` remote (or `github.repo` in `conscience.yaml`); pass `--repo` and `--project` to point elsewhere.
 
 ## How it works
 
@@ -58,7 +61,7 @@ The more data you provide, the richer the questions:
 
 | Flag | What it adds |
 |------|-------------|
-| `--repo your-org/repo` | Contributor count, merged PRs, PR titles, review comment density |
+| GitHub repository (`--repo`, or detected from `conscience.yaml` / the `origin` remote) | Contributor count, merged PRs, PR titles, review comment density |
 | `--project /path` | AI session count, AI:Human turn ratio, tools used, files touched |
 | `conscience.yaml` present | Learning goals, beneficiaries, mission, revenue impact, monthly review |
 

@@ -28,6 +28,15 @@ project:
   cost_bearers:
     - name: "Engineering time"
       description: "Time spent on reflection and maintaining conscience.yaml"
+  # Other checkouts that count as this project (git worktrees, sibling clones).
+  # Absolute, ~/-relative, or relative to this file.
+  worktrees:
+    - "../my-project-feature-branch"
+
+github:
+  # Used when --repo is not given. Overrides the checkout's origin remote,
+  # which is handy for forks where origin is yours and the project is upstream.
+  repo: "your-org/my-project"
 
 team:
   size: 5
@@ -75,7 +84,9 @@ thresholds:
 
 ### What each section does
 
-**`project`** — Names and describes the project. `beneficiaries` and `cost_bearers` enrich the Equity of Benefit reflection question. `mission` appears in the revenue reflection.
+**`project`** — Names and describes the project. `beneficiaries` and `cost_bearers` enrich the Equity of Benefit reflection question. `mission` appears in the revenue reflection. `worktrees` lists other checkouts whose AI sessions belong to this project, so a feature-branch worktree doesn't look like a separate project.
+
+**`github`** — `repo` names the GitHub repository (`owner/repo`) for every command that fetches commits and PRs, when `--repo` is not given. It takes precedence over the checkout's `origin` remote, which matters for forks: `origin` is usually your fork and the project lives upstream. Without it, the `origin` remote is used when it points at GitHub.
 
 **`team`** — Team composition. `learning_goals` appear in the Developer Growth reflection. If `roles.junior > 0` and `learning_goals` is empty, a signal fires.
 

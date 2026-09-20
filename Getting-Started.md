@@ -33,11 +33,17 @@ Everything else (conscience.yaml, dashboard, GitHub Actions) is optional and can
 
 ## 3. Run your first analysis
 
-If you have a GitHub repo you work on with AI tools:
+From inside a checkout of a project you work on with AI tools:
 
 ```bash
 cd ~/code/your-project
-conscience examine --repo your-org/your-repo --project . --days 30
+conscience examine
+```
+
+The current directory is the project, and its `origin` remote is the GitHub repository, so no flags are needed. The first lines of output say what was detected. To point at a different repository or directory:
+
+```bash
+conscience examine --repo your-org/your-repo --project ~/code/your-project --days 30
 ```
 
 The output answers three things:
@@ -49,13 +55,13 @@ Add `--full` to see every signal including the healthy ones, the scorecard mappi
 
 Each run also saves a snapshot to `.conscience/snapshots/` (gitignored). That's the record `push` uploads later, so what reaches a dashboard is exactly what you looked at.
 
-If you only have Claude Code logs (no GitHub repo to analyze), the current directory is the project by default:
+If the checkout has a GitHub remote but you haven't logged in yet, GitHub is skipped and the coverage line tells you which repository it found and to run `gh auth login`. To leave GitHub out on purpose:
 
 ```bash
-conscience examine
+conscience examine --no-github
 ```
 
-If you only have a GitHub repo (no local AI logs):
+If you only have a GitHub repo (no local AI logs, no checkout):
 
 ```bash
 conscience examine --repo your-org/your-repo --days 30
