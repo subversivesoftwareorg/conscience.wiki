@@ -1,12 +1,15 @@
 # Tracking Trends with a Dashboard
 
-The `push` command sends analysis snapshots to a central dashboard server for historical tracking and team-wide views.
+The CLI is where you inspect and reflect on work. A dashboard is where a team remembers what it learned and decided. `push` connects the two by sending a snapshot you have already looked at.
 
 ## Quick version
 
 ```bash
-conscience push --repo your-org/your-repo --project . --endpoint https://your-dashboard.example.com
+conscience examine --repo your-org/your-repo --days 30   # analyze, look, snapshot saved
+conscience push --endpoint https://your-dashboard.example.com
 ```
+
+`push` uploads the latest snapshot for the current project. It never re-runs analysis, so what lands on the dashboard is exactly what `examine` showed you.
 
 ## Setup
 
@@ -29,15 +32,37 @@ api_key = "your-api-key"
 conscience push --endpoint https://your-dashboard.example.com
 ```
 
-## What gets pushed
-
-The `push` command runs the same analysis as `examine` and sends the full `EthicalAnalysis` payload (signals, scorecard, reflections) plus session metadata (session count, output tokens, period days) to the dashboard endpoint as JSON.
-
 If an API key is configured, it's sent as a Bearer token in the Authorization header.
+
+## Choosing a snapshot
+
+```bash
+conscience push                        # latest snapshot for this project
+conscience push 20260919T10            # by id prefix
+conscience push .conscience/snapshots/20260919T103820Z-7ac790.json   # by path
+```
+
+Before sending, `push` prints the snapshot summary: id, project, interval, coverage, signal counts, analyzer version, file, and how old it is.
+
+## See what leaves the machine
+
+```bash
+conscience push --show
+```
+
+Prints the exact JSON that would be sent and sends nothing.
+
+## What gets pushed, and what doesn't
+
+Only an allowlisted export is sent. It contains the signals, scorecard, and reflection questions; the metrics with their units and uncertainty; which sources were collected; the interval; the snapshot and project ids; and the analyzer version and threshold fingerprint.
+
+It does **not** contain: file paths, shell commands, PR titles or bodies inside signal evidence, contributor names inside signals, session ids, the project's local checkout path, or the text of any collection error. Where a signal's evidence was a list of such things, the export carries a count instead ("3 file(s) matched; details retained locally"). The export includes a record of what was replaced or removed, and `push` prints it on the way out.
+
+Reflection question data context is sent as-is. It's built from your own `conscience.yaml` (mission, beneficiaries, learning goals) and up to five merged PR titles.
 
 ## Dashboard server
 
-The [conscience-dashboard](https://github.com/subversivesoftwareorg/conscience-dashboard) project provides a web UI for viewing pushed analyses with:
+The [conscience-dashboard](https://github.com/subversivesoftwareorg/conscience-dashboard) project provides a web UI for viewing pushed snapshots with:
 - Project detail pages with scorecard, signal timeline, and reflection log
 - Trend charts for signal counts and token usage over time
 - Cross-project comparison views

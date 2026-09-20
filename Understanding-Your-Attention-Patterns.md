@@ -1,12 +1,14 @@
 # Understanding Your Attention Patterns
 
-The `attention` command analyzes how your time and focus move across projects when working with AI assistants. It measures active time, context switches, flow episodes, and concurrent-session orchestration — all from your local Claude Code logs.
+`report attention` analyzes how your time and focus move across projects when working with AI assistants. It measures active time, context switches, flow episodes, and concurrent-session orchestration — all from your local Claude Code logs.
 
 ## Quick version
 
 ```bash
-conscience attention --days 7 --html attention.html
+conscience report attention --days 7 --html attention.html
 ```
+
+Unlike the other reports, attention covers every project by default, because switching between projects is what it measures. `--project <path>` narrows it to one.
 
 ## What it measures
 
@@ -31,7 +33,7 @@ The output ends with a **reflection question** generated from your data — cons
 ## HTML timeline
 
 ```bash
-conscience attention --days 14 --html timeline.html
+conscience report attention --days 14 --html timeline.html
 open timeline.html
 ```
 
@@ -65,6 +67,6 @@ thresholds:
 
 ## Related
 
-- [[Command Reference]] — full `attention` flags
+- [[Command Reference]] — full `report attention` flags
 - [[Configuration]] — thresholds and project aliases
 - [[Measuring Energy Cost]] — energy consumed during those sessions

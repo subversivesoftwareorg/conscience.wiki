@@ -33,11 +33,11 @@ cp .github/workflows/conscience.yml your-repo/.github/workflows/
 
 ## Evaluating PRs in CI
 
-You can also use `conscience evaluate` in CI to check individual PRs:
+You can also use `conscience examine --pr` in CI to check individual PRs:
 
 ```yaml
 - name: Evaluate PR
-  run: conscience evaluate --pr ${{ github.event.pull_request.html_url }} --json
+  run: conscience examine --pr ${{ github.event.pull_request.html_url }} --json
 ```
 
 ## Related

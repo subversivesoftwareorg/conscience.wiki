@@ -5,8 +5,11 @@ Conscience estimates the energy consumption (Wh) and CO2 emissions of your AI-as
 ## Quick version
 
 ```bash
-conscience report energy --days 30
+conscience report energy --days 30          # current project
+conscience report energy --days 30 --all    # every project on this machine
 ```
+
+Sessions with no timestamp can't be placed in the window; they're excluded from the estimate and counted in the coverage line.
 
 ## What you get
 

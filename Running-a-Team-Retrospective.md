@@ -30,13 +30,21 @@ For each question:
 
 At the end, you get a summary showing what you answered and what you skipped.
 
-## Saving and sharing
+## Saving and aggregating
 
-Save the session as JSON for longitudinal tracking:
+Save the answered session for longitudinal tracking:
 
 ```bash
-conscience reflect -i --json > retro-$(date +%F).json
+conscience reflect -i --save
 ```
+
+Each session is written to `.conscience/reflections/<session-id>.json`, so two people answering on the same day never overwrite each other. Once a few sessions exist, aggregate them:
+
+```bash
+conscience retro --days 30
+```
+
+This shows every answer to each question grouped by principle, with who answered and who skipped. `--json` gives the same structure for other tools.
 
 View questions without answering (for preparation or sharing with the team beforehand):
 
@@ -59,12 +67,12 @@ All three are optional. With no data at all, `conscience reflect` still generate
 ## Tips for a team session
 
 1. Run `conscience reflect --repo ... --project ...` ahead of time and share the questions
-2. Have each team member run `conscience reflect -i --json` individually
-3. Discuss the answers together, focusing on where people disagree
+2. Have each team member run `conscience reflect -i --save` individually
+3. Run `conscience retro` and discuss the answers together, focusing on where people disagree
 4. The questions that generate the most debate are usually the most valuable
 
 ## Related
 
-- [[Command Reference]] — full `reflect` flags
+- [[Command Reference]] — full `reflect` and `retro` flags
 - [[Configuration]] — `conscience.yaml` enriches the questions
 - [[The Seven Principles]] — what each question is grounded in

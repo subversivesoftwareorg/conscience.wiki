@@ -1,242 +1,143 @@
 # Command Reference
 
-Every conscience command with its full flags and usage.
+Six commands. `examine` and `reflect` are things you do to one project; `report` holds diagnostic topics; `retro` and `push` work from records earlier runs saved.
+
+## How every command behaves
+
+- **The current directory is the project.** `--project <path>` points elsewhere. Worktrees and sibling clones can be declared as the same project in `conscience.yaml` (see [[Configuration]]).
+- **`--all` is explicit.** Nothing scans every project on the machine unless you ask.
+- **One interval per run.** `--days N` (or `--since 4h` for tokens) applies to GitHub and to AI sessions alike. Sessions with no timestamp are counted and reported, never silently included or dropped.
+- **`--json` is the machine format** on every command that has one.
+- **Every run prints what it covered** on stderr: the resolved project, the interval, how many sessions and PRs were in range, and which sources were collected, unavailable, failed, or skipped.
+
+---
 
 ## `conscience setup`
 
 Check which integrations are configured and show directions for anything missing.
 
 ```
-Usage: conscience setup
+conscience setup
 ```
 
-No flags. Checks: GitHub auth, conscience.yaml, Claude Code logs, dashboard endpoint, GitHub Actions workflow.
-
-See: [[Getting Started]]
+Checks GitHub auth, `conscience.yaml`, Claude Code logs, the dashboard endpoint, and the GitHub Actions workflow. See [[Getting Started]].
 
 ---
 
 ## `conscience examine`
 
-Full ethical analysis: signals, scorecard, and reflection questions.
+Ethical analysis: what was analyzed, what deserves attention, what is worth discussing.
 
 ```
-Usage: conscience examine [OPTIONS]
-
-Options:
-      --repo <REPO>        GitHub repository (owner/repo)
-      --days <DAYS>        Number of days to look back for GitHub data [default: 30]
-      --project <PROJECT>  Project directory to filter AI logs
-      --json               Output as JSON instead of formatted text
+conscience examine [--repo <owner/repo>] [--project <path>] [--days 30] [--json] [--full]
+conscience examine --pr <url | owner/repo#N> [--project <path>] [--json]
+conscience examine --all [--days 30] [--json]
+conscience examine --all --markdown [--output <file>] [--days 7]
 ```
 
-At least one of `--repo` or `--project` is required. Both can be used together for the richest analysis. Loads `conscience.yaml` from `--project` (or current directory) if present.
+| Flag | Meaning |
+|---|---|
+| `--repo` | Include commits and PRs from this GitHub repository |
+| `--project` | Project directory (default: current directory) |
+| `--days` | Interval ending now (default 30) |
+| `--pr` | Analyze one pull request over its own lifetime, from opened to merged (or closed, or now) |
+| `--all` | Every project with Claude Code data on this machine, with cross-project outliers |
+| `--markdown` | With `--all`: a Markdown digest for retrospectives and weekly summaries |
+| `--output` | With `--markdown`: write to a file instead of stdout |
+| `--full` | Every signal, the scorecard table, and all seven reflection questions |
+| `--json` | The full snapshot as JSON |
 
-See: [[Getting Started]]
+**Default output** is deliberately short: the snapshot header, then concern and warning signals only, then one reflection question for the principle with the most serious signal. `--full` restores the complete report. When nothing is flagged the output says *no concerns or warnings detected in the available data*, which is not the same claim as *healthy*.
+
+**Every `examine` writes a snapshot** to `.conscience/snapshots/<id>.json` (gitignored). A snapshot records the project, the interval, per-source coverage, metrics with units and uncertainty, the analyzer version and a fingerprint of the thresholds used, and the analysis itself. `push` uploads snapshots; history compares them. Two snapshots whose intervals overlap are separate assessments and are never summed. `--all` does not write snapshots, since that would write into other repositories.
+
+See [[Getting Started]], [[Evaluating a Pull Request]].
 
 ---
 
-## `conscience evaluate`
+## `conscience report <topic>`
 
-Ethical analysis scoped to a single pull request.
+Diagnostic views of one data source. All default to the current project except `attention`; `--all` widens to every project.
 
 ```
-Usage: conscience evaluate [OPTIONS] --pr <PR>
-
-Options:
-      --pr <PR>            GitHub PR URL or short form (owner/repo#N)
-      --project <PROJECT>  Project directory to enrich with AI session context
-      --json               Output as JSON
+conscience report github     --repo <owner/repo> [--days 30]
+conscience report ai         [--tool claude-code] [--project <path> | --all]
+conscience report energy     [--project <path> | --all] [--days 30] [--json]
+conscience report tokens     [--since 4h] [--project <path> | --all] [--json]
+conscience report authorship --repo <owner/repo> [--project <path>] [--days 30] [--json]
+conscience report attention  [--days 7] [--project <path>] [--json] [--html <file>]
 ```
 
-Fetches the PR's metadata (additions, deletions, changed files, review comments) and commits, then runs the full analysis pipeline. The `--project` flag optionally enriches with AI session data.
-
-See: [[Evaluating a Pull Request]]
+| Topic | What it shows |
+|---|---|
+| `github` | Commits, PRs, contributors, and review patterns for a repository |
+| `ai` | Sessions, tokens, tools called, files touched, all time. `--tool` filters to one assistant; Claude Code and Codex are implemented |
+| `energy` | Estimated Wh, CO2, and water per model, with uncertainty ranges. See [[Measuring Energy Cost]] |
+| `tokens` | Where the token budget went in a recent window. `--since` takes `90m`, `4h`, `2d`, `1w`; a bare number is hours |
+| `authorship` | Per-contributor correlation between commit times and AI sessions. A prompt for investigation, not a finding about who wrote what |
+| `attention` | Active time, context switches, flow, and orchestration across projects. Defaults to every project because switching between them is the subject. See [[Understanding Your Attention Patterns]] |
 
 ---
 
 ## `conscience reflect`
 
-Generate reflection questions for a team retrospective.
+Reflection questions for a team retrospective, grounded in the [[seven principles|The Seven Principles]] and enriched with whatever data is available.
 
 ```
-Usage: conscience reflect [OPTIONS]
-
-Options:
-      --repo <REPO>        GitHub repository (owner/repo) to enrich questions
-      --days <DAYS>        Number of days to look back [default: 30]
-      --project <PROJECT>  Project directory to filter AI logs
-  -i, --interactive        Answer each question at a prompt
-      --json               Output as JSON instead of formatted text
+conscience reflect [--repo <owner/repo>] [--project <path>] [--days 30] [-i] [--save [<path>]] [--json]
 ```
 
-Works with no data at all — questions stand on their own. Data enriches them.
+| Flag | Meaning |
+|---|---|
+| `-i`, `--interactive` | Answer each question at a prompt. Multi-line answers end with a blank line; Enter skips; Ctrl-D skips the rest |
+| `--save` | Persist the answered session to `.conscience/reflections/<session-id>.json`, or to the given path |
+| `--json` | The questions (or, with `-i`, the answered session) as JSON |
 
-Interactive mode (`-i`): multi-line answers (blank line finishes); Enter skips; session summary at end. With `-i --json`, the answered session is emitted as JSON.
-
-See: [[Running a Team Retrospective]]
+Works with no data at all. `reflect` does not write a snapshot; it is a conversation aid, not an assessment on the record. See [[Running a Team Retrospective]].
 
 ---
 
-## `conscience attention`
+## `conscience retro`
 
-Analyze attention patterns across projects.
-
-```
-Usage: conscience attention [OPTIONS]
-
-Options:
-      --days <DAYS>        Number of days to look back [default: 7]
-      --project <PROJECT>  Filter to a specific project directory
-      --json               Output as JSON
-      --html <HTML>        Write an HTML timeline visualization to this path
-```
-
-Reads Claude Code session logs only (no GitHub data needed). Default window is 7 days (shorter than other commands because attention patterns are more legible weekly).
-
-See: [[Understanding Your Attention Patterns]]
-
----
-
-## `conscience authorship`
-
-Analyze who is writing code vs. who is operating AI tools.
+Aggregate saved reflection sessions into a team view: every answer to each question, grouped by principle, with who answered and who skipped.
 
 ```
-Usage: conscience authorship [OPTIONS] --repo <REPO>
-
-Options:
-      --repo <REPO>        GitHub repository (owner/repo)
-      --days <DAYS>        Number of days to look back [default: 30]
-      --project <PROJECT>  Project directory to match AI sessions
-      --json               Output as JSON
+conscience retro [--dir <path>] [--days 30] [--json]
 ```
 
-Cross-references GitHub commit timestamps with Claude Code session timestamps to calculate an AI authorship correlation percentage per contributor.
-
----
-
-## `conscience examine-all`
-
-Cross-project ethical analysis across all Claude Code projects.
-
-```
-Usage: conscience examine-all [OPTIONS]
-
-Options:
-      --days <DAYS>  Number of days to look back for GitHub data [default: 30]
-      --json         Output as JSON instead of formatted text
-```
-
-Scans all projects in `~/.claude/projects/`, runs analysis on each, and identifies outliers (token consumption, AI dependency ratio, security signals).
-
----
-
-## `conscience report github`
-
-Formatted summary of GitHub activity.
-
-```
-Usage: conscience report github [OPTIONS] --repo <REPO>
-
-Options:
-      --repo <REPO>  GitHub repository (owner/repo)
-      --days <DAYS>  Number of days to look back [default: 30]
-```
-
-Shows commits, PRs, contributors, review patterns.
-
----
-
-## `conscience report ai`
-
-Summary of AI tool usage.
-
-```
-Usage: conscience report ai [OPTIONS]
-
-Options:
-      --tool <TOOL>        Filter to a specific AI tool
-                           (claude-code, copilot, cursor, codex, windsurf, openclaw, nanoclaw)
-      --project <PROJECT>  Filter to a specific project directory
-```
-
-Shows sessions, tokens, tools called, files touched. Currently only `claude-code` is implemented.
-
----
-
-## `conscience report energy`
-
-Estimated energy consumption of AI usage.
-
-```
-Usage: conscience report energy [OPTIONS]
-
-Options:
-      --project <PROJECT>  Filter to a specific project directory
-      --days <DAYS>        Number of days to look back [default: 30]
-      --json               Output as JSON
-```
-
-Per-model breakdown with uncertainty ranges, total kWh, laptop-hour equivalent, CO2 estimate. All figures are estimates based on third-party research.
-
-See: [[Measuring Energy Cost]]
+Reads `.conscience/reflections/` in the current directory by default. `--days` selects sessions by their timestamp; sessions outside the window or with an unreadable timestamp are counted and reported. See [[Running a Team Retrospective]].
 
 ---
 
 ## `conscience push`
 
-Push analysis results to a dashboard server.
+Send a saved snapshot to a dashboard server.
 
 ```
-Usage: conscience push [OPTIONS]
-
-Options:
-      --repo <REPO>          GitHub repository (owner/repo)
-      --days <DAYS>          Number of days to look back [default: 30]
-      --project <PROJECT>    Project directory
-      --endpoint <ENDPOINT>  Dashboard endpoint URL (overrides config)
+conscience push [<snapshot>] [--project <path>] [--endpoint <url>] [--show]
 ```
 
-See: [[Tracking Trends with a Dashboard]]
+| Argument | Meaning |
+|---|---|
+| `<snapshot>` | A snapshot id, a unique prefix of one, or a file path. Default: the latest snapshot for the project |
+| `--endpoint` | Dashboard URL; overrides `CONSCIENCE_DASHBOARD_URL` and `~/.conscience/config.toml` |
+| `--show` | Print exactly the JSON that would be sent, and send nothing |
+
+`push` never re-runs analysis. Run `examine`, look at the result, then push that exact snapshot. Only an allowlisted export leaves the machine: the analysis, metrics, coverage, and analyzer info go; file paths, shell commands, PR titles inside signals, contributor names inside signals, session ids, the project's local path, and the text of collection errors do not. The export records what was replaced or removed. See [[Tracking Trends with a Dashboard]].
 
 ---
 
-## `conscience ingest github`
+## Older spellings
 
-Raw JSON export of GitHub data (for scripting).
+Since 0.6.0 these still work but are hidden from `--help` and print a note pointing at the new form. They will be removed in a later release.
 
-```
-Usage: conscience ingest github [OPTIONS] --repo <REPO>
-
-Options:
-      --repo <REPO>  Repository in owner/repo format
-      --days <DAYS>  Number of days to look back [default: 30]
-```
-
-Outputs the same `RepoSummary` JSON that `examine` uses internally. Pipe to `jq`, save to a file, or feed to other tools.
-
----
-
-## `conscience ingest claude-code`
-
-Raw JSON export of Claude Code session data.
-
-```
-Usage: conscience ingest claude-code [OPTIONS]
-
-Options:
-      --project <PROJECT>  Filter to a specific project directory
-```
-
-Outputs `AiUsageSummary` JSON. Includes per-session details: tokens, turns, tools used, files touched.
-
----
-
-## Global patterns
-
-All commands that accept `--project` also load `conscience.yaml` from that directory (or the current directory if `--project` is not specified). See [[Configuration]].
-
-All commands that accept `--json` emit their full data structure as pretty-printed JSON, suitable for piping to `jq` or saving to files.
-
-All commands that accept `--repo` require GitHub authentication. See [[Getting Started]] for setup.
+| Old | New |
+|---|---|
+| `conscience evaluate --pr X` | `conscience examine --pr X` |
+| `conscience examine-all` | `conscience examine --all` |
+| `conscience digest` | `conscience examine --all --markdown` |
+| `conscience authorship` | `conscience report authorship` |
+| `conscience attention` | `conscience report attention` |
+| `conscience retro-tokens --hours N` | `conscience report tokens --since Nh` |
+| `conscience push --repo X --days N` | `conscience examine --repo X --days N`, then `conscience push` |
+| `conscience ingest github` / `ingest claude-code` | Still available as a raw JSON dump for debugging, hidden from help |

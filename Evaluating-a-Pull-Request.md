@@ -1,11 +1,11 @@
 # Evaluating a Pull Request
 
-Run the full ethical analysis scoped to a single PR — signals, scorecard, and reflection questions focused on what that PR introduces.
+Run the ethical analysis scoped to a single PR: what deserves attention and what is worth discussing about what that PR introduces.
 
 ## Quick version
 
 ```bash
-conscience evaluate --pr https://github.com/your-org/your-repo/pull/42
+conscience examine --pr https://github.com/your-org/your-repo/pull/42
 ```
 
 ## URL formats
@@ -14,11 +14,15 @@ Both full URLs and short forms work:
 
 ```bash
 # Full GitHub URL
-conscience evaluate --pr https://github.com/your-org/your-repo/pull/42
+conscience examine --pr https://github.com/your-org/your-repo/pull/42
 
 # Short form
-conscience evaluate --pr your-org/your-repo#42
+conscience examine --pr your-org/your-repo#42
 ```
+
+## The interval is the PR's lifetime
+
+A PR analysis covers the time from the PR being opened to it being merged (or closed, or now if it's still open). AI sessions that overlap that window are included; sessions from before or after are not. The snapshot header shows the exact interval.
 
 ## What you get
 
@@ -29,7 +33,7 @@ The output starts with the PR's metadata:
   by alice | +681/−196 | 21 files | 3 review comments
 ```
 
-Followed by the standard three-layer analysis (signals, scorecard, reflections) scoped to that PR's data. Signals that commonly fire for individual PRs include:
+Then the snapshot header and the standard analysis scoped to that PR's data. Add `--full` for every signal, the scorecard, and all reflection questions. Signals that commonly fire for individual PRs include:
 
 - **Prompt injection risk** — if the PR body contains patterns that could manipulate AI tools
 - **Review engagement** — whether the PR has review comments
@@ -37,26 +41,28 @@ Followed by the standard three-layer analysis (signals, scorecard, reflections) 
 
 ## Adding AI session context
 
-If you worked on the PR using Claude Code, pass `--project` to correlate the PR with your AI sessions:
+The current directory is the project by default. If your checkout lives elsewhere, pass `--project`:
 
 ```bash
-conscience evaluate --pr your-org/your-repo#42 --project ~/code/your-repo
+conscience examine --pr your-org/your-repo#42 --project ~/code/your-repo
 ```
 
-This enriches the analysis with AI session data — token consumption, tools used, session duration — and enables signals like AI dependency ratio and tokenmaxxing.
+This correlates the PR with your AI sessions during its lifetime: token consumption, tools used, session duration, and signals like AI dependency ratio and tokenmaxxing.
 
 ## JSON output
 
 ```bash
-conscience evaluate --pr your-org/your-repo#42 --json
+conscience examine --pr your-org/your-repo#42 --json
 ```
+
+Emits the full snapshot. The `signals`, `scorecard`, and `reflections` keys are at the top level.
 
 ## Using in CI
 
-You can run `evaluate` in a GitHub Actions workflow to check PRs automatically. See [[Setting Up CI-CD]] for the full workflow.
+You can run `examine --pr` in a GitHub Actions workflow to check PRs automatically. See [[Setting Up CI-CD]] for the full workflow.
 
 ## Related
 
-- [[Command Reference]] — full `evaluate` flags
+- [[Command Reference]] — full `examine` flags
 - [[Security Signals]] — what prompt injection detection looks for
 - [[The Seven Principles]] — what the scorecard measures

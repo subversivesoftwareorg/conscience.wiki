@@ -30,6 +30,19 @@ conscience examine --project .
 
 See the [[Getting Started]] guide for a complete walkthrough.
 
+## The six commands
+
+| Command | What it does |
+|---|---|
+| `conscience setup` | Show what's configured and how to fix what isn't |
+| `conscience examine` | Ethical analysis of the current project. `--pr` for one pull request, `--all` for every project on this machine. Writes a snapshot. |
+| `conscience report <topic>` | Diagnostic views: `github`, `ai`, `energy`, `tokens`, `authorship`, `attention` |
+| `conscience reflect` | Reflection questions for a team retrospective; `-i --save` to answer and keep them |
+| `conscience retro` | Aggregate saved reflection sessions into a team view |
+| `conscience push` | Send a saved snapshot to a dashboard, after you've looked at it |
+
+The current directory is the project unless you say otherwise. Every run prints what it covered. See the [[Command Reference]] for flags.
+
 ## Documentation
 
 | I want to... | Go to... |

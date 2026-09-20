@@ -44,7 +44,7 @@ Patterns in PR descriptions that could manipulate AI tools processing the PR:
 - **Zero-width characters** — invisible characters that can alter AI tool behavior
 - **Conversation injection** — text structured to look like AI conversation turns
 
-These signals fire when `conscience evaluate --pr` or `conscience examine` processes PR bodies.
+These signals fire when `conscience examine --pr` or `conscience examine --repo` processes PR bodies.
 
 ## Severity levels
 

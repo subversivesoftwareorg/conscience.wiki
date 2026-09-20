@@ -26,8 +26,8 @@ conscience setup
 
 This shows a green ✓ or red ✗ for each integration, with directions to fix anything that's missing. The two most useful integrations are:
 
-- **GitHub authentication** — needed for `examine`, `evaluate`, `authorship`, and `report github`. Easiest: install [GitHub CLI](https://cli.github.com/) and run `gh auth login`.
-- **Claude Code logs** — appear automatically at `~/.claude/projects/` after your first Claude Code session. Needed for `reflect`, `attention`, `report ai`, and `report energy`.
+- **GitHub authentication** — needed for `examine --repo`, `examine --pr`, `report github`, and `report authorship`. Easiest: install [GitHub CLI](https://cli.github.com/) and run `gh auth login`.
+- **Claude Code logs** — appear automatically at `~/.claude/projects/` after your first Claude Code session. Needed for `examine`, `reflect`, and the `ai`, `energy`, `tokens`, and `attention` reports.
 
 Everything else (conscience.yaml, dashboard, GitHub Actions) is optional and can be added later.
 
@@ -40,15 +40,19 @@ cd ~/code/your-project
 conscience examine --repo your-org/your-repo --project . --days 30
 ```
 
-This produces three layers of output:
-1. **Signals** — patterns detected in your data (contribution concentration, review gaps, AI dependency, token consumption, security concerns)
-2. **Scorecard** — how signals map to the [[seven ethical principles|The Seven Principles]]
-3. **Reflection questions** — data-enriched prompts for team discussion
+The output answers three things:
+1. **What was analyzed** — the project, the interval, and which sources were collected (or weren't, and why)
+2. **What deserves attention** — the concern and warning signals found in your data (contribution concentration, review gaps, AI dependency, token consumption, security concerns)
+3. **What is worth discussing** — one reflection question for the principle with the most serious signal
 
-If you only have Claude Code logs (no GitHub repo to analyze):
+Add `--full` to see every signal including the healthy ones, the scorecard mapping signals to the [[seven ethical principles|The Seven Principles]], and all seven reflection questions.
+
+Each run also saves a snapshot to `.conscience/snapshots/` (gitignored). That's the record `push` uploads later, so what reaches a dashboard is exactly what you looked at.
+
+If you only have Claude Code logs (no GitHub repo to analyze), the current directory is the project by default:
 
 ```bash
-conscience examine --project .
+conscience examine
 ```
 
 If you only have a GitHub repo (no local AI logs):
@@ -63,11 +67,13 @@ conscience examine --repo your-org/your-repo --days 30
 conscience reflect --interactive --project .
 ```
 
-This walks through each reflection question one at a time. Type your answer (multi-line; blank line finishes), or press Enter to skip. At the end you get a session summary. Add `--json` to save it:
+This walks through each reflection question one at a time. Type your answer (multi-line; blank line finishes), or press Enter to skip. At the end you get a session summary. Add `--save` to keep it:
 
 ```bash
-conscience reflect -i --project . --json > retro-$(date +%F).json
+conscience reflect -i --save
 ```
+
+Sessions land in `.conscience/reflections/`, one file each. Once a few people have saved theirs, `conscience retro` shows every answer to each question side by side.
 
 ## 5. Enrich with conscience.yaml (optional)
 

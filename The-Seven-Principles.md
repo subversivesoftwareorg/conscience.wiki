@@ -33,7 +33,7 @@ Conscience evaluates AI-assisted work against seven ethical principles drawn fro
 
 **Source:** MH 52 (human value does not depend on output), MH 129 (does AI make life "more human"?)
 
-**What conscience measures:** Team learning goals (from conscience.yaml), AI:Human interaction ratios, whether junior developers have learning goals set, attention patterns (from `conscience attention`)
+**What conscience measures:** Team learning goals (from conscience.yaml), AI:Human interaction ratios, whether junior developers have learning goals set, attention patterns (from `conscience report attention`)
 
 ### Environmental Cost
 > Is AI usage proportionate to the value delivered?
@@ -47,7 +47,7 @@ Conscience evaluates AI-assisted work against seven ethical principles drawn fro
 
 **Source:** Leiden Declaration O4-O6 — retain responsibility for correctness, affirm human authorship, proper attribution
 
-**What conscience measures:** AI authorship correlation (from `conscience authorship`), file touch patterns
+**What conscience measures:** AI authorship correlation (from `conscience report authorship`), file touch patterns
 
 ### Security
 > Are AI tools being used safely? Are there signs of misuse or data exposure?
