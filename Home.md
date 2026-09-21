@@ -18,6 +18,16 @@ cargo install conscience
 # https://github.com/subversivesoftwareorg/conscience/releases
 ```
 
+## Simplest possible start
+
+```bash
+brew tap subversivesoftwareorg/tap
+brew install conscience
+conscience report energy --all
+```
+
+That's every Claude Code and Codex session on this machine from the last 30 days, as energy, CO2, water, and everyday comparisons. No configuration, no login. See [[Simplest Possible Start]] for what you'll see and the next two steps.
+
 ## First Steps
 
 ```bash
@@ -49,6 +59,7 @@ The current directory is the project unless you say otherwise. Every run prints 
 
 | I want to... | Go to... |
 |---|---|
+| See what AI has cost, in three commands | [[Simplest Possible Start]] |
 | Set up conscience for the first time | [[Getting Started]] |
 | Run a team retrospective | [[Running a Team Retrospective]] |
 | Evaluate a pull request | [[Evaluating a Pull Request]] |

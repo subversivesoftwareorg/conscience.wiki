@@ -13,6 +13,7 @@
 [[Command Reference]]
 
 **Guides**
+- [[Simplest Possible Start]]
 - [[Getting Started]]
 - [[Running a Team Retrospective]]
 - [[Evaluating a Pull Request]]
