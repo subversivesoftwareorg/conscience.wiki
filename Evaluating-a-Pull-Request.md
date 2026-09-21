@@ -20,9 +20,11 @@ conscience examine --pr https://github.com/your-org/your-repo/pull/42
 conscience examine --pr your-org/your-repo#42
 ```
 
-## The interval is the PR's lifetime
+## The interval is the work, not the ticket
 
-A PR analysis covers the time from the PR being opened to it being merged (or closed, or now if it's still open). AI sessions that overlap that window are included; sessions from before or after are not. The snapshot header shows the exact interval.
+A PR analysis covers the time from the PR's earliest commit (or its opening, if that came first) to it being merged, closed, or now if it's still open. A PR opened and merged in six minutes still covers the hours of work that produced it.
+
+Only AI activity inside that window is counted. A long-running session that straddles the window contributes the tokens, turns, and commands it produced during the PR, not its lifetime totals, so two PRs worked on in the same session get different numbers. The snapshot header and the PR comment both name the exact window.
 
 ## What you get
 

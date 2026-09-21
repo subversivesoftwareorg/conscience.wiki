@@ -1,12 +1,14 @@
 **[[Home]]**
 
-**The six commands**
+**The eight commands**
 - `setup` — what's configured
 - `examine` — analyze a project, PR, or all projects
-- `report` — github · ai · energy · tokens · authorship · attention · history
+- `report` — github · ai · energy · tokens · authorship · attention · history · automation
 - `reflect` — retrospective questions
 - `retro` — aggregate saved reflections
 - `push` — send a snapshot to a dashboard
+- `prune` — remove a launcher behind failing automation
+- `du` — what conscience takes up on disk; `--tidy` old snapshots
 
 [[Command Reference]]
 

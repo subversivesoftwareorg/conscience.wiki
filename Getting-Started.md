@@ -27,7 +27,7 @@ conscience setup
 This shows a green ✓ or red ✗ for each integration, with directions to fix anything that's missing. The two most useful integrations are:
 
 - **GitHub authentication** — needed for `examine --repo`, `examine --pr`, `report github`, and `report authorship`. Easiest: install [GitHub CLI](https://cli.github.com/) and run `gh auth login`.
-- **Claude Code logs** — appear automatically at `~/.claude/projects/` after your first Claude Code session. Needed for `examine`, `reflect`, and the `ai`, `energy`, `tokens`, and `attention` reports.
+- **Claude Code logs** — appear automatically at `~/.claude/projects/` after your first Claude Code session. Codex sessions under `~/.codex/sessions/` are read too, when present. Needed for `examine`, `reflect`, and the `ai`, `energy`, `tokens`, and `attention` reports.
 
 Everything else (conscience.yaml, dashboard, GitHub Actions) is optional and can be added later.
 

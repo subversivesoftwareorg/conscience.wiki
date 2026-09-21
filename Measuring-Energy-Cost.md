@@ -69,7 +69,12 @@ No AI provider publishes official per-model energy data. Conscience uses third-p
 | Medium | Claude Haiku, GPT-4o-mini | 0.5 | ±50% |
 | Small | GPT-4.1-nano, Gemini Flash | 0.15 | ±50% |
 | Reasoning | o1, o3, extended thinking | 5.0 | ±150% |
+| Large (assumed) | GPT-5.x, GPT-6.x | 1.5 | ±100% |
 | Unknown | Unrecognized models | 1.0 | ±200% |
+
+Tiers marked **(assumed)** have no published measurement at all. They are treated as GPT-4-class with doubled uncertainty, the source note says so, and the report prints a line explaining the marker whenever such a row appears.
+
+Sessions in which no model produced output (API errors, rate limits, empty sessions) cost nothing and are excluded from the table; the report says how many were left out. Codex sessions are included alongside Claude Code.
 
 Key ratios: output tokens cost ~5x input tokens; cache reads cost ~0.1x input tokens.
 
